@@ -1,0 +1,321 @@
+<div class="reunion-page-container">
+  <div class="reunion-content">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loading-spinner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2v10l4 4"/>
+        </svg>
+      </div>
+      <p>Loading meeting details...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !isLoading" class="error-notification">
+      <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+      </svg>
+      <span>{{ error }}</span>
+    </div>
+
+    <!-- Reunion Details -->
+    <div class="reunion-main-card" *ngIf="reunion && !isLoading">
+      <div class="reunion-header">
+        <div class="title-section">
+          <h1 class="reunion-title">{{ reunion.titre }}</h1>
+          <div class="meeting-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              {{ reunion.date | date:'mediumDate' }}
+            </span>
+            <span class="meta-item status-badge" [class]="'status-' + reunion.status?.toLowerCase()">
+              {{ reunion.status }}
+            </span>
+            <span class="meta-item location-badge" [class]="reunion.location === 'ONLINE' ? 'online' : 'presential'">
+              <svg *ngIf="reunion.location === 'ONLINE'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <svg *ngIf="reunion.location !== 'ONLINE'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              {{ reunion.location === 'ONLINE' ? 'Online Meeting' : 'In-Person Meeting' }}
+            </span>
+          </div>
+        </div>
+        <button class="pdf-download-btn" (click)="downloadMeetingMinutesPdf()" title="Download Meeting Minutes as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14,2 14,8 20,8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10,9 9,9 8,9"/>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+      </div>
+
+      <div class="reunion-details-grid">
+        <div class="detail-card">
+          <h3>Meeting Information</h3>
+          <div class="detail-items">
+            <div class="detail-item">
+              <span class="label">Order of the Day:</span>
+              <span class="value">{{ reunion.ordreDuJour || 'No order of the day available' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Allow Resident Agenda:</span>
+              <span class="value" [class]="reunion.allowResidentAgenda ? 'success' : 'danger'">
+                {{ reunion.allowResidentAgenda ? 'Yes' : 'No' }}
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Residence ID:</span>
+              <span class="value">{{ reunion.idResidence }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="detail-card" *ngIf="reunion.minutes">
+          <h3>Meeting Minutes</h3>
+          <div class="minutes-content">
+            {{ reunion.minutes }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Participants Section -->
+    <div class="section-card" *ngIf="reunion && !isLoading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="m22 21-3-3"/>
+          </svg>
+          Participants
+        </h2>
+      </div>
+      <div class="participants-grid" *ngIf="reunion.participants?.length; else noParticipants">
+        <div class="participant-card" *ngFor="let participant of reunion.participants" (click)="viewParticipantDetails(participant.idResident)">
+          <div class="participant-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="participant-info">
+            <h4>{{ participant.residentName }}</h4>
+            <span class="participant-status" [class]="'status-' + participant.status?.toLowerCase()">{{ participant.status }}</span>
+          </div>
+        </div>
+      </div>
+      <ng-template #noParticipants>
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+          </svg>
+          <p>No participants listed yet</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Documents Section -->
+    <div class="section-card" *ngIf="reunion && !isLoading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14,2 14,8 20,8"/>
+          </svg>
+          Documents
+        </h2>
+        <button class="action-btn primary" (click)="toggleDocumentForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Add Document
+        </button>
+      </div>
+      
+      <div *ngIf="showDocumentForm" class="form-card">
+        <h3>Add New Document</h3>
+        <div class="form-group">
+          <label class="form-label">Select File</label>
+          <input type="file" id="fileInput" class="form-input" (change)="selectedFile = $event.target.files?.[0] || null" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Document Type</label>
+          <input type="text" class="form-input" placeholder="e.g., DOCUMENT, MINUTES" [(ngModel)]="newDocumentType" />
+        </div>
+        <div class="form-actions">
+          <button class="action-btn primary" (click)="submitDocument()">Submit Document</button>
+          <button class="action-btn secondary" (click)="toggleDocumentForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="documents-list" *ngIf="reunion.documents?.length; else noDocuments">
+        <div class="document-item" *ngFor="let document of reunion.documents" (click)="downloadDocument(document.nomFichier)">
+          <div class="document-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14,2 14,8 20,8"/>
+            </svg>
+          </div>
+          <div class="document-info">
+            <h4>{{ document.nomFichier }}</h4>
+            <p>{{ document.type }} • {{ document.dateAjout | date:'mediumDate' }}</p>
+          </div>
+          <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7,10 12,15 17,10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+      </div>
+      <ng-template #noDocuments>
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14,2 14,8 20,8"/>
+          </svg>
+          <p>No documents available yet</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Agenda Items Section -->
+    <div class="section-card" *ngIf="reunion && !isLoading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <path d="m9 9 2 2 4-4"/>
+          </svg>
+          Agenda Items
+        </h2>
+        <button class="action-btn primary" (click)="toggleAgendaItemForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Add Item
+        </button>
+      </div>
+
+      <div *ngIf="showAgendaItemForm" class="form-card">
+        <h3>Add Agenda Item</h3>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input" placeholder="Enter agenda item description" [(ngModel)]="newAgendaItem.description"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="action-btn primary" (click)="submitAgendaItem()">Submit Item</button>
+          <button class="action-btn secondary" (click)="toggleAgendaItemForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="agenda-list" *ngIf="reunion.agendaItems?.length; else noAgendaItems">
+        <div class="agenda-item" *ngFor="let item of reunion.agendaItems">
+          <div class="agenda-content">
+            <p>{{ item.description }}</p>
+            <span class="agenda-badge" *ngIf="item.proposedByResident">Proposed by Resident</span>
+          </div>
+        </div>
+      </div>
+      <ng-template #noAgendaItems>
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <path d="m9 9 2 2 4-4"/>
+          </svg>
+          <p>No agenda items added yet</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Resolutions Section -->
+    <div class="section-card" *ngIf="reunion && !isLoading">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="16,12 12,8 8,12"/>
+            <line x1="12" y1="16" x2="12" y2="8"/>
+          </svg>
+          Resolutions
+        </h2>
+        <button class="action-btn primary" (click)="toggleResolutionForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Create Resolution
+        </button>
+      </div>
+
+      <div *ngIf="showResolutionForm" class="form-card">
+        <h3>Create New Resolution</h3>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-input" placeholder="Enter resolution title" [(ngModel)]="newResolution.titre" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-input" placeholder="Enter detailed description" [(ngModel)]="newResolution.description"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vote Deadline</label>
+          <input type="datetime-local" class="form-input" [(ngModel)]="newResolution.voteDeadline" />
+        </div>
+        <div class="form-actions">
+          <button class="action-btn primary" (click)="submitResolution()">Create Resolution</button>
+          <button class="action-btn secondary" (click)="toggleResolutionForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="resolutions-list" *ngIf="reunion.resolutions?.length; else noResolutions">
+        <div class="resolution-item" *ngFor="let resolution of reunion.resolutions" (click)="viewResolutionDetails(resolution.idResolution)">
+          <div class="resolution-content">
+            <h4>{{ resolution.titre }}</h4>
+            <p>{{ resolution.description }}</p>
+            <span class="resolution-outcome" *ngIf="resolution.outcome">
+              Outcome: {{ resolution.outcome }}
+            </span>
+          </div>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"/>
+          </svg>
+        </div>
+      </div>
+      <ng-template #noResolutions>
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="16,12 12,8 8,12"/>
+            <line x1="12" y1="16" x2="12" y2="8"/>
+          </svg>
+          <p>No resolutions created yet</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,616 @@
+nohup: ignoring input
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.blackwindow.syndic:syndic-app >------------------
+[INFO] Building syndic-app 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.5.3:run (default-cli) > test-compile @ syndic-app >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ syndic-app ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ syndic-app ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 108 source files with javac [debug parameters release 21] to target/classes
+[INFO] /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/src/main/java/com/blackwindow/syndic/config/SecurityConfig.java: /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/src/main/java/com/blackwindow/syndic/config/SecurityConfig.java uses or overrides a deprecated API.
+[INFO] /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/src/main/java/com/blackwindow/syndic/config/SecurityConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ syndic-app ---
+[INFO] skip non existing resourceDirectory /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ syndic-app ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] <<< spring-boot:3.5.3:run (default-cli) < test-compile @ syndic-app <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.5.3:run (default-cli) @ syndic-app ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.3)
+
+2025-10-11T17:03:27.861+01:00  INFO 505945 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505945 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:03:27.863+01:00  INFO 505945 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:03:27.890+01:00  INFO 505945 --- [syndic-app] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-10-11T17:03:27.890+01:00  INFO 505945 --- [syndic-app] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-10-11T17:03:28.483+01:00  INFO 505945 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:03:28.541+01:00  INFO 505945 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 14 JPA repository interfaces.
+2025-10-11T17:03:29.053+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:03:29.064+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:03:29.064+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:03:29.089+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:03:29.090+01:00  INFO 505945 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1199 ms
+2025-10-11T17:03:29.181+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:03:29.207+01:00  INFO 505945 --- [syndic-app] [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.18.Final
+2025-10-11T17:03:29.227+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:03:29.391+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:03:29.409+01:00  INFO 505945 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-11T17:03:29.466+01:00  INFO 505945 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.mariadb.jdbc.Connection@48f94e79
+2025-10-11T17:03:29.468+01:00  INFO 505945 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-11T17:03:29.502+01:00  INFO 505945 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:03:30.343+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:03:30.345+01:00  INFO 505945 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:30.592+01:00  INFO 505945 --- [syndic-app] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-11T17:03:30.970+01:00  INFO 505945 --- [syndic-app] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-10-11T17:03:31.472+01:00 DEBUG 505945 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 71 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:03:31.511+01:00 DEBUG 505945 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:03:31.550+01:00  INFO 505945 --- [syndic-app] [  restartedMain] c.b.syndic.config.SecurityConfig         : 🔒 Initialisation de la configuration de sécurité...
+2025-10-11T17:03:31.587+01:00 DEBUG 505945 --- [syndic-app] [  restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-10-11T17:03:31.663+01:00 DEBUG 505945 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:03:31.699+01:00 DEBUG 505945 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:03:31.797+01:00  WARN 505945 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : Unable to start LiveReload server
+2025-10-11T17:03:31.814+01:00  WARN 505945 --- [syndic-app] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2025-10-11T17:03:31.817+01:00  INFO 505945 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:31.819+01:00  INFO 505945 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-11T17:03:31.821+01:00  INFO 505945 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-11T17:03:31.829+01:00  INFO 505945 --- [syndic-app] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-10-11T17:03:31.840+01:00 ERROR 505945 --- [syndic-app] [  restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.479 s
+[INFO] Finished at: 2025-10-11T17:03:31+01:00
+[INFO] ------------------------------------------------------------------------
+rtedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505434 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:03:25.451+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:03:25.595+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:03:25.597+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1 ms. Found 0 JPA repository interfaces.
+2025-10-11T17:03:25.705+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:03:25.706+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:03:25.707+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:03:25.717+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:03:25.717+01:00  INFO 505434 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 264 ms
+2025-10-11T17:03:25.758+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:03:25.760+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:03:25.768+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:03:25.768+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2025-10-11T17:03:25.771+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.mariadb.jdbc.Connection@49c167c3
+2025-10-11T17:03:25.772+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2025-10-11T17:03:25.773+01:00  INFO 505434 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:03:25.790+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:03:25.790+01:00  INFO 505434 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:25.834+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 2 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:03:25.875+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:03:25.883+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:03:25.893+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:03:25.946+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T17:03:25.954+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T17:03:25.958+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Started SyndicAppApplication in 0.532 seconds (process running for 22.338)
+2025-10-11T17:03:25.962+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   MultipartAutoConfiguration#multipartResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration:
+      Did not match:
+         - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans named springSecurityFilterChain (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-10-11T17:03:27.752+01:00  INFO 505434 --- [syndic-app] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 105 class path changes (105 additions, 0 deletions, 0 modifications)
+2025-10-11T17:03:27.753+01:00  INFO 505434 --- [syndic-app] [       Thread-7] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-11T17:03:27.754+01:00  INFO 505434 --- [syndic-app] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-10-11T17:03:27.755+01:00  INFO 505434 --- [syndic-app] [       Thread-7] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:27.755+01:00  INFO 505434 --- [syndic-app] [       Thread-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2025-10-11T17:03:27.756+01:00  INFO 505434 --- [syndic-app] [       Thread-7] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.3)
+
+2025-10-11T17:03:27.818+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505434 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:03:27.818+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:03:27.931+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:03:27.949+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 14 JPA repository interfaces.
+2025-10-11T17:03:28.060+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:03:28.060+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:03:28.060+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:03:28.068+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:03:28.068+01:00  INFO 505434 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 249 ms
+2025-10-11T17:03:28.105+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:03:28.107+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:03:28.112+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:03:28.112+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2025-10-11T17:03:28.115+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.mariadb.jdbc.Connection@75170729
+2025-10-11T17:03:28.115+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2025-10-11T17:03:28.116+01:00  INFO 505434 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:03:28.306+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:03:28.307+01:00  INFO 505434 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:28.438+01:00  INFO 505434 --- [syndic-app] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-10-11T17:03:28.718+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 71 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:03:28.742+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:03:28.754+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.config.SecurityConfig         : 🔒 Initialisation de la configuration de sécurité...
+2025-10-11T17:03:28.783+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-10-11T17:03:28.820+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:03:28.833+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:03:28.879+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T17:03:28.887+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T17:03:28.890+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Started SyndicAppApplication in 1.085 seconds (process running for 25.27)
+2025-10-11T17:03:28.891+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration matched:
+      - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) found bean 'springSecurityFilterChain' (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   MultipartAutoConfiguration#multipartResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) found beans of type 'org.springframework.web.multipart.MultipartResolver' multipartResolver (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-10-11T17:03:54.312+01:00  INFO 505434 --- [syndic-app] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 107 class path changes (0 additions, 105 deletions, 2 modifications)
+2025-10-11T17:03:54.314+01:00  INFO 505434 --- [syndic-app] [      Thread-11] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-11T17:03:54.316+01:00  INFO 505434 --- [syndic-app] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-10-11T17:03:54.319+01:00  INFO 505434 --- [syndic-app] [      Thread-11] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:54.320+01:00  INFO 505434 --- [syndic-app] [      Thread-11] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2025-10-11T17:03:54.322+01:00  INFO 505434 --- [syndic-app] [      Thread-11] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.3)
+
+2025-10-11T17:03:54.418+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505434 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:03:54.418+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:03:54.496+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:03:54.498+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 0 ms. Found 0 JPA repository interfaces.
+2025-10-11T17:03:54.558+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:03:54.559+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:03:54.560+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:03:54.569+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:03:54.570+01:00  INFO 505434 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 149 ms
+2025-10-11T17:03:54.607+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:03:54.610+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:03:54.616+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:03:54.617+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2025-10-11T17:03:54.620+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.mariadb.jdbc.Connection@1752b563
+2025-10-11T17:03:54.620+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2025-10-11T17:03:54.621+01:00  INFO 505434 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-4)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:03:54.636+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:03:54.636+01:00  INFO 505434 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:54.674+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 2 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:03:54.706+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:03:54.713+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:03:54.722+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:03:54.771+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T17:03:54.778+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T17:03:54.780+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Started SyndicAppApplication in 0.378 seconds (process running for 51.16)
+2025-10-11T17:03:54.781+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   MultipartAutoConfiguration#multipartResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration:
+      Did not match:
+         - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans named springSecurityFilterChain (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-10-11T17:03:56.574+01:00  INFO 505434 --- [syndic-app] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 105 class path changes (105 additions, 0 deletions, 0 modifications)
+2025-10-11T17:03:56.575+01:00  INFO 505434 --- [syndic-app] [      Thread-15] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-11T17:03:56.577+01:00  INFO 505434 --- [syndic-app] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-10-11T17:03:56.580+01:00  INFO 505434 --- [syndic-app] [      Thread-15] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:56.581+01:00  INFO 505434 --- [syndic-app] [      Thread-15] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2025-10-11T17:03:56.583+01:00  INFO 505434 --- [syndic-app] [      Thread-15] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.3)
+
+2025-10-11T17:03:56.661+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505434 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:03:56.661+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:03:56.745+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:03:56.759+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 14 JPA repository interfaces.
+2025-10-11T17:03:56.843+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:03:56.843+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:03:56.843+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:03:56.850+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:03:56.850+01:00  INFO 505434 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 188 ms
+2025-10-11T17:03:56.881+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:03:56.882+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:03:56.887+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:03:56.887+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2025-10-11T17:03:56.889+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.mariadb.jdbc.Connection@240ade56
+2025-10-11T17:03:56.889+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2025-10-11T17:03:56.890+01:00  INFO 505434 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-5)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:03:57.035+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:03:57.035+01:00  INFO 505434 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:03:57.151+01:00  INFO 505434 --- [syndic-app] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-10-11T17:03:57.399+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 71 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:03:57.421+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:03:57.432+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.config.SecurityConfig         : 🔒 Initialisation de la configuration de sécurité...
+2025-10-11T17:03:57.452+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-10-11T17:03:57.482+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:03:57.493+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:03:57.534+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T17:03:57.541+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T17:03:57.544+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Started SyndicAppApplication in 0.896 seconds (process running for 53.924)
+2025-10-11T17:03:57.545+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration matched:
+      - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) found bean 'springSecurityFilterChain' (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   MultipartAutoConfiguration#multipartResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) found beans of type 'org.springframework.web.multipart.MultipartResolver' multipartResolver (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-10-11T17:04:17.959+01:00  INFO 505434 --- [syndic-app] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 105 class path changes (0 additions, 105 deletions, 0 modifications)
+2025-10-11T17:04:17.961+01:00  INFO 505434 --- [syndic-app] [      Thread-19] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-11T17:04:17.962+01:00  INFO 505434 --- [syndic-app] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-10-11T17:04:17.964+01:00  INFO 505434 --- [syndic-app] [      Thread-19] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:04:17.965+01:00  INFO 505434 --- [syndic-app] [      Thread-19] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2025-10-11T17:04:17.966+01:00  INFO 505434 --- [syndic-app] [      Thread-19] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.3)
+
+2025-10-11T17:04:18.059+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505434 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:04:18.059+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:04:18.150+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:04:18.152+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 0 ms. Found 0 JPA repository interfaces.
+2025-10-11T17:04:18.221+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:04:18.222+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:04:18.222+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:04:18.230+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:04:18.230+01:00  INFO 505434 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 169 ms
+2025-10-11T17:04:18.255+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:04:18.256+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:04:18.262+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:04:18.263+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2025-10-11T17:04:18.265+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection org.mariadb.jdbc.Connection@19939adf
+2025-10-11T17:04:18.266+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2025-10-11T17:04:18.267+01:00  INFO 505434 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-6)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:04:18.278+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:04:18.278+01:00  INFO 505434 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:04:18.306+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 2 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:04:18.329+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:04:18.334+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:04:18.340+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:04:18.376+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T17:04:18.382+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T17:04:18.385+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Started SyndicAppApplication in 0.343 seconds (process running for 74.765)
+2025-10-11T17:04:18.387+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   MultipartAutoConfiguration#multipartResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration:
+      Did not match:
+         - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans named springSecurityFilterChain (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-10-11T17:04:20.581+01:00  INFO 505434 --- [syndic-app] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 105 class path changes (105 additions, 0 deletions, 0 modifications)
+2025-10-11T17:04:20.582+01:00  INFO 505434 --- [syndic-app] [      Thread-23] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-11T17:04:20.583+01:00  INFO 505434 --- [syndic-app] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-10-11T17:04:20.584+01:00  INFO 505434 --- [syndic-app] [      Thread-23] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:04:20.584+01:00  INFO 505434 --- [syndic-app] [      Thread-23] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2025-10-11T17:04:20.586+01:00  INFO 505434 --- [syndic-app] [      Thread-23] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.3)
+
+2025-10-11T17:04:20.670+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Starting SyndicAppApplication using Java 21.0.9-ea with PID 505434 (/home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack/target/classes started by malek in /home/malek/Malek/syndic-project-v2-version-avant-finale/syndic-appBack)
+2025-10-11T17:04:20.670+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T17:04:20.767+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T17:04:20.783+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 14 JPA repository interfaces.
+2025-10-11T17:04:20.875+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T17:04:20.876+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T17:04:20.876+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-10-11T17:04:20.883+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T17:04:20.883+01:00  INFO 505434 --- [syndic-app] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 212 ms
+2025-10-11T17:04:20.915+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T17:04:20.916+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T17:04:20.920+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T17:04:20.921+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2025-10-11T17:04:20.923+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection org.mariadb.jdbc.Connection@7c07a7d0
+2025-10-11T17:04:20.924+01:00  INFO 505434 --- [syndic-app] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2025-10-11T17:04:20.924+01:00  INFO 505434 --- [syndic-app] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-7)']
+	Database driver: undefined/unknown
+	Database version: 11.8.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T17:04:21.084+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T17:04:21.084+01:00  INFO 505434 --- [syndic-app] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T17:04:21.219+01:00  INFO 505434 --- [syndic-app] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-10-11T17:04:21.484+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerMapping : 71 mappings in 'requestMappingHandlerMapping'
+2025-10-11T17:04:21.508+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-10-11T17:04:21.520+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.config.SecurityConfig         : 🔒 Initialisation de la configuration de sécurité...
+2025-10-11T17:04:21.541+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-10-11T17:04:21.573+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-11T17:04:21.586+01:00 DEBUG 505434 --- [syndic-app] [  restartedMain] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-11T17:04:21.635+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T17:04:21.644+01:00  INFO 505434 --- [syndic-app] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T17:04:21.646+01:00  INFO 505434 --- [syndic-app] [  restartedMain] c.b.syndic.SyndicAppApplication          : Started SyndicAppApplication in 0.989 seconds (process running for 78.026)
+2025-10-11T17:04:21.647+01:00  INFO 505434 --- [syndic-app] [  restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   SecurityFilterAutoConfiguration#securityFilterChainRegistration matched:
+      - @ConditionalOnBean (names: springSecurityFilterChain; SearchStrategy: all) found bean 'springSecurityFilterChain' (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   MultipartAutoConfiguration#multipartResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) found beans of type 'org.springframework.web.multipart.MultipartResolver' multipartResolver (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:50 min
+[INFO] Finished at: 2025-10-11T17:04:50+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.5.3:run (default-cli) on project syndic-app: Process terminated with exit code: 137 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

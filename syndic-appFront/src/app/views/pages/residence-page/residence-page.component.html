@@ -1,0 +1,84 @@
+<div class="residence-container">
+  <div class="content-wrapper">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading residence details...</div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !isLoading" class="error-container">
+      <div class="error-message">{{ error }}</div>
+    </div>
+
+    <!-- Residence Details -->
+    <div *ngIf="residence && !isLoading">
+      <!-- Elegant Residence Header -->
+      <div class="residence-header">
+        <div class="residence-icon">
+          🏢
+        </div>
+        <h1 class="residence-title">{{ residence.nom }}</h1>
+        <p class="residence-subtitle">Residence Management Dashboard</p>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="residence-content">
+        <!-- Residence Information -->
+        <div class="info-section">
+          <h2 class="section-title">
+            <div class="section-icon">ℹ️</div>
+            Residence Information
+          </h2>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Residence ID</div>
+              <div class="info-value">{{ residence.idResidence }}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Address</div>
+              <div class="info-value">{{ residence.adresse || 'Not specified' }}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">City</div>
+              <div class="info-value">{{ residence.ville || 'Not specified' }}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Total Apartments</div>
+              <div class="info-value">{{ residence.nbAppartements || 'Not specified' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Residents Section -->
+        <div class="residents-section">
+          <h2 class="section-title">
+            <div class="section-icon">👥</div>
+            Residents ({{ residents.length }})
+          </h2>
+          <div class="residents-list" *ngIf="residents.length > 0; else noResidents">
+            <div class="resident-card" *ngFor="let resident of residents">
+              <div class="resident-info">
+                <h5>{{ resident.prenom }} {{ resident.nom }}</h5>
+                <p>{{ resident.email }}</p>
+              </div>
+              <button 
+                class="view-btn" 
+                (click)="viewResidentDetails(resident.id)"
+                type="button">
+                View Details →
+              </button>
+            </div>
+          </div>
+          
+          <ng-template #noResidents>
+            <div class="empty-state">
+              <div class="empty-icon">🏠</div>
+              <div class="empty-text">No residents found in this residence</div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

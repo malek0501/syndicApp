@@ -1,0 +1,196 @@
+<div class="bg-light dark:bg-transparent min-vh-100 d-flex flex-row align-items-center">
+  <c-container>
+    <c-row class="justify-content-center">
+      <c-col lg="7" md="9" xl="6">
+        <c-card class="mx-4">
+          <c-card-body class="p-4">
+            <!-- Message d'erreur général -->
+            <c-alert color="danger" *ngIf="generalError" class="mb-3">
+              {{ generalError }}
+            </c-alert>
+
+            <!-- Message de succès -->
+            <c-alert color="success" *ngIf="successMessage" class="mb-3">
+              {{ successMessage }}
+            </c-alert>
+
+            <c-form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+              <h1>Register</h1>
+              <p class="text-body-secondary">Create your account</p>
+
+              <!-- User Type Selection -->
+              <c-input-group class="mb-3 flex-column">
+                <label cControlLabel class="mb-2">Register as:</label>
+                <div class="d-flex">
+                  <c-form-check class="me-3">
+                    <input cFormCheck type="radio" formControlName="userType" name="userType" value="resident" id="resident" />
+                    <label cFormCheckLabel for="resident">Resident</label>
+                  </c-form-check>
+                  <c-form-check>
+                    <input cFormCheck type="radio" formControlName="userType" name="userType" value="syndic" id="syndic" />
+                    <label cFormCheckLabel for="syndic">Syndic</label>
+                  </c-form-check>
+                </div>
+                <div *ngIf="registerForm.get('userType')?.invalid && registerForm.get('userType')?.touched" class="text-danger mt-1">
+                  Please select a user type.
+                </div>
+              </c-input-group>
+
+              <!-- First Name -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText><svg cIcon name="cilUser"></svg></span>
+                <input
+                  cFormControl
+                  type="text"
+                  placeholder="First Name"
+                  formControlName="firstName"
+                  autoComplete="given-name"
+                  [class.is-invalid]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched || serverErrors['prenom']"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched">
+                  First name is required.
+                </div>
+                <!-- First Name Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['prenom']">{{ serverErrors['prenom'] }}</div>
+              </c-input-group>
+
+              <!-- Last Name -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText><svg cIcon name="cilUser"></svg></span>
+                <input
+                  cFormControl
+                  type="text"
+                  placeholder="Last Name"
+                  formControlName="lastName"
+                  autoComplete="family-name"
+                  [class.is-invalid]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched || serverErrors['nom']"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched">
+                  Last name is required.
+                </div>
+                <!-- Last Name Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['nom']">{{ serverErrors['nom'] }}</div>
+              </c-input-group>
+
+              <!-- Email -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText>@</span>
+                <input
+                  cFormControl
+                  type="email"
+                  placeholder="Email"
+                  formControlName="email"
+                  autoComplete="email"
+                  [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched || serverErrors['email']"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                  Email is required and must be valid.
+                </div>
+                <!-- Email Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['email']">{{ serverErrors['email'] }}</div>
+              </c-input-group>
+
+              <!-- Password -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText><svg cIcon name="cilLockLocked"></svg></span>
+                <input
+                  cFormControl
+                  type="password"
+                  placeholder="Password"
+                  formControlName="password"
+                  autoComplete="new-password"
+                  [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched || serverErrors['motDePasse']"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                  Password is required (min 6 characters).
+                </div>
+                <!-- Password Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['motDePasse']">{{ serverErrors['motDePasse'] }}</div>
+              </c-input-group>
+
+              <!-- Repeat Password -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText><svg cIcon name="cilLockLocked"></svg></span>
+                <input
+                  cFormControl
+                  type="password"
+                  placeholder="Repeat password"
+                  formControlName="repeatPassword"
+                  autoComplete="new-password"
+                  [class.is-invalid]="registerForm.hasError('mismatch') && registerForm.get('repeatPassword')?.touched"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.hasError('mismatch') && registerForm.get('repeatPassword')?.touched">
+                  Passwords must match.
+                </div>
+              </c-input-group>
+
+              <!-- Telephone -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText>Tel</span>
+                <input
+                  cFormControl
+                  type="text"
+                  placeholder="Telephone"
+                  formControlName="telephone"
+                  [class.is-invalid]="registerForm.get('telephone')?.invalid && registerForm.get('telephone')?.touched || serverErrors['telephone']"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.get('telephone')?.invalid && registerForm.get('telephone')?.touched">
+                  Telephone is required.
+                </div>
+                <!-- Telephone Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['telephone']">{{ serverErrors['telephone'] }}</div>
+              </c-input-group>
+
+              <!-- Apartment (Resident only) -->
+              <c-input-group class="mb-3" *ngIf="registerForm.get('userType')?.value === 'resident'">
+                <span cInputGroupText>Apt</span>
+                <input
+                  cFormControl
+                  type="text"
+                  placeholder="Apartment"
+                  formControlName="appartement"
+                  [class.is-invalid]="registerForm.get('appartement')?.invalid && registerForm.get('appartement')?.touched || serverErrors['appartement']"
+                />
+                <div class="invalid-feedback" *ngIf="registerForm.get('appartement')?.invalid && registerForm.get('appartement')?.touched">
+                  Apartment is required for residents.
+                </div>
+                <!-- Apartment Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['appartement']">{{ serverErrors['appartement'] }}</div>
+              </c-input-group>
+
+              <!-- Residence (Resident only) -->
+              <c-input-group class="mb-4" *ngIf="registerForm.get('userType')?.value === 'resident'">
+                <span cInputGroupText>Res</span>
+                <select
+                  cFormControl
+                  formControlName="residenceId"
+                  [class.is-invalid]="registerForm.get('residenceId')?.invalid && registerForm.get('residenceId')?.touched || serverErrors['residence']"
+                >
+                  <option value="">Select Residence</option>
+                  <option *ngFor="let residence of residences" [value]="residence.id">{{ residence.name }}</option>
+                </select>
+                <div class="invalid-feedback" *ngIf="registerForm.get('residenceId')?.invalid && registerForm.get('residenceId')?.touched">
+                  Residence is required for residents.
+                </div>
+                <!-- Residence Error -->
+                <div class="text-danger mt-1" *ngIf="serverErrors['residence']">{{ serverErrors['residence'] }}</div>
+              </c-input-group>
+
+              <div class="d-grid">
+                <button cButton color="primary" type="submit" [disabled]="registerForm.invalid">
+                  Create Account
+                </button>
+              </div>
+            </c-form>
+
+            <div class="d-grid mt-3">
+              <button cButton color="primary" type="button" [routerLink]="['/login']">
+                Already have an account?
+              </button>
+            </div>
+          </c-card-body>
+        </c-card>
+      </c-col>
+    </c-row>
+  </c-container>
+</div>

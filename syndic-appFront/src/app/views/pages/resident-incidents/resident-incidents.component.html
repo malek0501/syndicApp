@@ -1,0 +1,205 @@
+<div class="incident-management-container">
+  <div class="incident-content">
+    <!-- Header -->
+    <div class="incident-header">
+      <h2 class="incident-title">
+        <svg class="incident-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Mes Incidents
+      </h2>
+      <button 
+        class="btn-primary" 
+        (click)="showCreateIncidentForm()"
+        [disabled]="loading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Signaler un incident
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div *ngIf="error" class="alert alert-error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+      </svg>
+      {{ error }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="20,6 9,17 4,12"/>
+      </svg>
+      {{ successMessage }}
+    </div>
+
+    <!-- Create/Edit Form -->
+    <div *ngIf="showCreateForm" class="incident-form-section">
+      <div class="incident-form-card">
+        <div class="form-header">
+          <h3>{{ editingIncident ? 'Modifier l\'incident' : 'Signaler un nouvel incident' }}</h3>
+          <button class="btn-close" (click)="cancelForm()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <form (ngSubmit)="createIncident()" class="incident-form">
+          <div class="form-group">
+            <label for="titre">Titre de l'incident *</label>
+            <input
+              type="text"
+              id="titre"
+              name="titre"
+              [(ngModel)]="newIncident.titre"
+              placeholder="Ex: Fuite d'eau, Panne d'ascenseur..."
+              maxlength="100"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description détaillée *</label>
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="newIncident.description"
+              placeholder="Décrivez précisément le problème rencontré (minimum 10 caractères)..."
+              rows="4"
+              minlength="10"
+              maxlength="1000"
+              required></textarea>
+            <small class="char-count" 
+                   [ngClass]="{'text-error': newIncident.description.length < 10 && newIncident.description.length > 0, 
+                              'text-success': newIncident.description.length >= 10}">
+              {{ newIncident.description.length }}/1000 caractères
+              <span *ngIf="newIncident.description.length < 10 && newIncident.description.length > 0" class="validation-warning">
+                (minimum 10 caractères requis)
+              </span>
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="photo">Photo (optionnel)</label>
+            <div class="file-upload-container">
+              <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept="image/jpeg,image/jpg,image/png,image/gif"
+                (change)="onFileSelected($event)"
+                [disabled]="uploadingImage">
+              <small>Formats acceptés: JPEG, PNG, GIF (max. 5MB)</small>
+              
+              <!-- Image Preview -->
+              <div *ngIf="imagePreview" class="image-preview">
+                <img [src]="imagePreview" alt="Aperçu de l'image" class="preview-image">
+                <button type="button" class="btn-remove-image" (click)="removeImage()" title="Supprimer l'image">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Upload Progress -->
+              <div *ngIf="uploadingImage" class="upload-progress">
+                <div class="spinner"></div>
+                <span>Téléchargement de l'image...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="cancelForm()" [disabled]="loading">
+              Annuler
+            </button>
+            <button type="submit" class="btn-primary" [disabled]="loading">
+              <span *ngIf="loading" class="spinner"></span>
+              {{ editingIncident ? 'Modifier' : 'Signaler' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading && !showCreateForm" class="loading-section">
+      <div class="spinner-large"></div>
+      <p>Chargement des incidents...</p>
+    </div>
+
+    <!-- Incidents List -->
+    <div *ngIf="!loading" class="incidents-grid">
+      <div *ngIf="incidents.length === 0" class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <h3>Aucun incident signalé</h3>
+        <p>Vous n'avez pas encore signalé d'incident.</p>
+        <button class="btn-primary" (click)="showCreateIncidentForm()">
+          Signaler un incident
+        </button>
+      </div>
+
+      <div *ngFor="let incident of incidents" class="incident-card">
+        <div class="incident-card-header">
+          <div class="incident-status" [style.background-color]="getStatusColor(incident.etat)">
+            {{ getStatusDisplayName(incident.etat) }}
+          </div>
+          <div class="incident-date">{{ incident.dateSignalement }}</div>
+        </div>
+
+        <div class="incident-card-body">
+          <h4 class="incident-card-title">{{ incident.titre }}</h4>
+          <p class="incident-card-description">{{ incident.description }}</p>
+          
+          <div *ngIf="incident.photoUrl" class="incident-photo">
+            <img [src]="getImageUrl(incident.photoUrl)" [alt]="incident.titre" loading="lazy" 
+                 onerror="this.style.display='none'">
+          </div>
+        </div>
+
+        <div class="incident-card-actions" *ngIf="canEditOrDelete(incident)">
+          <button 
+            class="btn-edit" 
+            (click)="showEditIncidentForm(incident)"
+            title="Modifier l'incident">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="m18.5 2.5 a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+          <button 
+            class="btn-delete" 
+            (click)="deleteIncident(incident)"
+            title="Supprimer l'incident">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3,6 5,6 21,6"/>
+              <path d="m19,6v14a2,2 0 0,1-2,2H7a2,2 0 0,1-2-2V6m3,0V4a2,2 0 0,1,2-2h4a2,2 0 0,1,2,2v2"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="incident-card-footer" *ngIf="!canEditOrDelete(incident)">
+          <small class="incident-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9,12 2,2 4,-4"/>
+            </svg>
+            Cet incident est en cours de traitement et ne peut plus être modifié.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

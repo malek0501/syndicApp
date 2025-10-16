@@ -1,0 +1,356 @@
+/* Page 404 Component - Modern Design */
+.error-page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.error-page-content {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+}
+
+.error-page-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.error-page-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+}
+
+/* Error Illustration */
+.error-illustration {
+  margin-bottom: 2rem;
+}
+
+.error-icon {
+  width: 120px;
+  height: 120px;
+  color: #ef4444;
+  margin: 0 auto;
+  opacity: 0.8;
+}
+
+/* Error Content */
+.error-content {
+  margin-bottom: 3rem;
+}
+
+.error-number {
+  font-size: 6rem;
+  font-weight: 800;
+  color: transparent;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.error-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 1rem;
+}
+
+.error-description {
+  font-size: 1.1rem;
+  color: #6b7280;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Search Section */
+.search-section {
+  margin-bottom: 3rem;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 0.5rem;
+  max-width: 400px;
+  margin: 0 auto;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.search-wrapper:focus-within {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  color: #9ca3af;
+  margin-left: 0.75rem;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.75rem;
+  font-size: 1rem;
+  outline: none;
+  color: #374151;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.search-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.home-btn,
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.home-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.back-btn {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+  border: 2px solid rgba(107, 114, 128, 0.2);
+}
+
+.back-btn:hover {
+  background: rgba(107, 114, 128, 0.15);
+  color: #374151;
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Help Links */
+.help-links {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.help-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.help-link:hover {
+  color: #5a6fd8;
+  transform: translateY(-1px);
+}
+
+.link-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .error-page-container {
+    padding: 1rem;
+  }
+  
+  .error-page-card {
+    padding: 2rem;
+  }
+  
+  .error-number {
+    font-size: 4rem;
+  }
+  
+  .error-title {
+    font-size: 1.5rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .help-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .search-wrapper {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  
+  .search-input {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .error-page-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .error-number {
+    font-size: 3rem;
+  }
+  
+  .error-title {
+    font-size: 1.25rem;
+  }
+  
+  .error-description {
+    font-size: 1rem;
+  }
+  
+  .error-icon {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .error-page-card {
+    background: rgba(17, 24, 39, 0.95);
+    border: 1px solid rgba(75, 85, 99, 0.2);
+  }
+  
+  .error-title {
+    color: #f9fafb;
+  }
+  
+  .error-description {
+    color: #d1d5db;
+  }
+  
+  .search-wrapper {
+    background: rgba(17, 24, 39, 0.8);
+    border-color: #374151;
+  }
+  
+  .search-input {
+    color: #f9fafb;
+  }
+  
+  .back-btn {
+    background: rgba(75, 85, 99, 0.2);
+    color: #d1d5db;
+    border-color: rgba(75, 85, 99, 0.3);
+  }
+  
+  .back-btn:hover {
+    background: rgba(75, 85, 99, 0.3);
+    color: #f9fafb;
+  }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-page-card > * {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.error-page-card > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.error-page-card > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.error-page-card > *:nth-child(4) {
+  animation-delay: 0.3s;
+}

@@ -1,0 +1,148 @@
+<div class="register-container">
+  <div class="register-content">
+    <div class="register-card">
+      <div class="register-header">
+        <div class="brand-logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+            <path d="m16 11 2 2-1 1"/>
+          </svg>
+        </div>
+        <h1 class="register-title">Admin Profile</h1>
+        <p class="register-subtitle">Manage your administrator account settings</p>
+      </div>
+
+      <!-- Notifications -->
+      <div *ngIf="generalError" class="error-notification">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <span>{{ generalError }}</span>
+      </div>
+
+      <div *ngIf="successMessage" class="success-notification">
+        <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22,4 12,14.01 9,11.01"/>
+        </svg>
+        <span>{{ successMessage }}</span>
+      </div>
+
+      <form *ngIf="adminInfo" [formGroup]="profileForm" (ngSubmit)="onSave()" class="register-form">
+        <div class="form-section">
+          <h3 class="section-title">Administrator Information</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom" class="form-label">First Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12C14.21 12 16 10.21 16 8S14.21 4 12 4 8 5.79 8 8 9.79 12 12 12M12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z"/>
+                </svg>
+                <input id="prenom" formControlName="prenom" type="text" class="form-input" 
+                       placeholder="Enter your first name" 
+                       [class.error]="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched">
+              </div>
+              <div *ngIf="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched" class="error-message">
+                First name is required
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="nom" class="form-label">Last Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 12C14.21 12 16 10.21 16 8S14.21 4 12 4 8 5.79 8 8 9.79 12 12 12M12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z"/>
+                </svg>
+                <input id="nom" formControlName="nom" type="text" class="form-input" 
+                       placeholder="Enter your last name" 
+                       [class.error]="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched">
+              </div>
+              <div *ngIf="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched" class="error-message">
+                Last name is required
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+                </svg>
+                <input id="email" formControlName="email" type="email" class="form-input" 
+                       placeholder="Enter your email address" 
+                       [class.error]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+              </div>
+              <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched" class="error-message">
+                Please enter a valid email address
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="telephone" class="form-label">Phone Number</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"/>
+                </svg>
+                <input id="telephone" formControlName="telephone" type="tel" class="form-input" 
+                       placeholder="Enter your phone number" 
+                       [class.error]="profileForm.get('telephone')?.invalid && profileForm.get('telephone')?.touched">
+              </div>
+              <div *ngIf="profileForm.get('telephone')?.invalid && profileForm.get('telephone')?.touched" class="error-message">
+                Please enter a valid phone number
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="section-title">Security Settings</h3>
+          
+          <div class="form-group">
+            <label for="motDePasse" class="form-label">New Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1M12 7C13.4 7 14.8 8.6 14.8 10V11C15.4 11 16 11.4 16 12V16C16 16.6 15.6 17 15 17H9C8.4 17 8 16.6 8 16V12C8 11.4 8.4 11 9 11V10C9 8.6 10.6 7 12 7M12 8.2C11.2 8.2 10.2 9 10.2 10V11H13.8V10C13.8 9 12.8 8.2 12 8.2Z"/>
+              </svg>
+              <input id="motDePasse" formControlName="motDePasse" type="password" class="form-input" 
+                     placeholder="Enter new password (optional)" 
+                     [class.error]="profileForm.get('motDePasse')?.invalid && profileForm.get('motDePasse')?.touched">
+            </div>
+            <div *ngIf="profileForm.get('motDePasse')?.invalid && profileForm.get('motDePasse')?.touched" class="error-message">
+              Password must be at least 6 characters long
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="oldPassword" class="form-label">Current Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8H17V6C17 3.24 14.76 1 12 1S7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 19C10.9 19 10 18.1 10 17S10.9 15 12 15 14 15.9 14 17 13.1 19 12 19ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9S15.1 4.29 15.1 6V8Z"/>
+              </svg>
+              <input id="oldPassword" formControlName="oldPassword" type="password" class="form-input" 
+                     placeholder="Enter your current password" required
+                     [class.error]="profileForm.get('oldPassword')?.invalid && profileForm.get('oldPassword')?.touched">
+            </div>
+            <div *ngIf="profileForm.get('oldPassword')?.invalid && profileForm.get('oldPassword')?.touched" class="error-message">
+              Current password is required to save changes
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="save-btn" [disabled]="!profileForm.valid" (click)="onSave()">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V7L17 3M19 19H5V5H16.17L19 7.83V19M12 12C10.34 12 9 13.34 9 15S10.34 18 12 18 15 16.66 15 15 13.66 12 12 12M6 6H15V10H6V6Z"/>
+            </svg>
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
