@@ -34,9 +34,24 @@ public class ResidenceService {
 
     public Residence createResidenceWithSyndic(ResidenceRequestDTO residenceDTO) {
         UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        String email = userDetails.getUsername(); // Assuming email is the username
-        Syndic syndic = syndicRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Syndic not found with email: " + email));
+        String email = userDetails.getUsername();
+        
+        Syndic syndic = null;
+
+        // 1. Try to use the ID from DTO if provided
+        if (residenceDTO.getIdSyndic() != null) {
+            syndic = syndicRepository.findById(residenceDTO.getIdSyndic())
+                    .orElseThrow(() -> new RuntimeException("Syndic not found with ID: " + residenceDTO.getIdSyndic()));
+        } 
+        // 2. If not provided, try to find Syndic by current user's email
+        else {
+            Optional<Syndic> currentSyndic = syndicRepository.findByEmail(email);
+            if (currentSyndic.isPresent()) {
+                syndic = currentSyndic.get();
+            }
+            // If not found (e.g. Admin), syndic remains null
+        }
+
         Residence residence = new Residence();
         residence.setNom(residenceDTO.getNom());
         residence.setAdresse(residenceDTO.getAdresse());
