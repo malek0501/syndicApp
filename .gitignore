@@ -1,0 +1,32 @@
+# Secrets and Environment Variables
+.env
+*.env
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.mvn/wrapper/maven-wrapper.properties
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log
+yarn-error.log
+
+# Docker
+docker-compose.override.yml

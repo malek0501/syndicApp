@@ -1,0 +1,57 @@
+services:
+  backend:
+    build: ./syndic-appBack
+    container_name: syndic-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mariadb://database:3306/${DB_DATABASE}?serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=${DB_ROOT_PASSWORD}
+      - SPRING_MAIL_USERNAME=${MAIL_USERNAME}
+      - SPRING_MAIL_PASSWORD=${MAIL_PASSWORD}
+      - UPLOAD_DIR=/app/uploads/
+    volumes:
+      - syndic-uploads:/app/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - syndic-network
+    restart: always
+
+  frontend:
+    build: ./syndic-appFront
+    container_name: syndic-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - syndic-network
+    restart: always
+
+  database:
+    image: mariadb:10.11
+    container_name: syndic-db
+    environment:
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${DB_DATABASE}
+    volumes:
+      - syndic-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - syndic-network
+    restart: always
+
+volumes:
+  syndic-db-data:
+  syndic-uploads:
+
+networks:
+  syndic-network:
+    driver: bridge
