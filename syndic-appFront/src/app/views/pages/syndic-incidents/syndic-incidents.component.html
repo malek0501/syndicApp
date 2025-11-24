@@ -139,21 +139,29 @@
 
         <div class="incident-card-actions" *ngIf="canUpdateStatus(incident)">
           <div class="status-update-section">
-            <label for="status-{{incident.idIncident}}" class="status-label">Changer le statut:</label>
-            <select 
-              id="status-{{incident.idIncident}}"
-              [value]="incident.etat"
-              (change)="updateStatus(incident, $event)"
-              class="status-select"
-              [disabled]="updatingStatus === incident.idIncident">
-              <option [value]="incident.etat" disabled>{{ getStatusDisplayName(incident.etat) }} (actuel)</option>
-              <option *ngFor="let option of getNextStatusOptions(incident.etat)" [value]="option">
+            <label class="status-label">Changer le statut:</label>
+            <div class="status-buttons">
+              <button 
+                *ngFor="let option of getNextStatusOptions(incident.etat)"
+                class="btn-status-update"
+                [class.btn-status-en-cours]="option === 'EN_COURS'"
+                [class.btn-status-resolu]="option === 'RESOLU'"
+                (click)="updateStatus(incident, option)"
+                [disabled]="updatingStatus === incident.idIncident">
+                <svg *ngIf="option === 'EN_COURS'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polygon points="10,8 16,12 10,16 10,8"/>
+                </svg>
+                <svg *ngIf="option === 'RESOLU'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                  <polyline points="22,4 12,14.01 9,11.01"/>
+                </svg>
                 {{ getStatusDisplayName(option) }}
-              </option>
-            </select>
+              </button>
+            </div>
             <span *ngIf="updatingStatus === incident.idIncident" class="status-updating">
               <div class="spinner"></div>
-              Mise à jour...
+              Mise à jour en cours...
             </span>
           </div>
         </div>

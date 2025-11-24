@@ -70,33 +70,37 @@ export class SyndicIncidentsComponent implements OnInit {
     return this.incidents.filter(incident => incident.etat === status).length;
   }
 
-  updateStatus(incident: IncidentResponse, event: any) {
-    const newStatus = event.target.value;
-    
+  updateStatus(incident: IncidentResponse, newStatus: string) {
     if (newStatus === incident.etat) {
       return;
     }
 
     if (!confirm(`Êtes-vous sûr de vouloir changer le statut de cet incident en "${this.getStatusDisplayName(newStatus)}" ?`)) {
-      // Reset select to current value
-      event.target.value = incident.etat;
       return;
     }
 
     this.updatingStatus = incident.idIncident;
     this.clearMessages();
 
-    this.incidentService.updateIncidentStatus(incident.idIncident, { etat: newStatus }).subscribe({
+    this.incidentService.updateIncidentStatus(incident.idIncident, { etat: newStatus as 'EN_ATTENTE' | 'EN_COURS' | 'RESOLU' }).subscribe({
       next: (updatedIncident) => {
-        // Update the incident in the array
+        // Update the incident in the incidents array
         const index = this.incidents.findIndex(i => i.idIncident === incident.idIncident);
         if (index !== -1) {
           this.incidents[index] = updatedIncident;
         }
         
+        // Update the incident in the filteredIncidents array
+        const filteredIndex = this.filteredIncidents.findIndex(i => i.idIncident === incident.idIncident);
+        if (filteredIndex !== -1) {
+          this.filteredIncidents[filteredIndex] = updatedIncident;
+        }
+        
+        // Update the reference to the incident object
+        Object.assign(incident, updatedIncident);
+        
         this.successMessage = 'Statut de l\'incident mis à jour avec succès';
         this.updatingStatus = null;
-        this.applyFilters();
         
         // Clear success message after 3 seconds
         setTimeout(() => {
@@ -106,8 +110,6 @@ export class SyndicIncidentsComponent implements OnInit {
       error: (error) => {
         this.error = error.message || 'Erreur lors de la mise à jour du statut';
         this.updatingStatus = null;
-        // Reset select to previous value
-        event.target.value = incident.etat;
       }
     });
   }
