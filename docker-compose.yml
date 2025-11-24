@@ -25,6 +25,8 @@ services:
     container_name: syndic-frontend
     ports:
       - "80:80"
+    environment:
+      - BACKEND_URL=http://backend:8080
     depends_on:
       - backend
     networks:

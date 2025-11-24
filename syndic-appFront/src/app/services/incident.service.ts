@@ -33,7 +33,7 @@ export interface IncidentStatusUpdate {
   providedIn: 'root'
 })
 export class IncidentService {
-  private apiUrl = 'http://localhost:8080/api/incidents';
+  private apiUrl = '/api/incidents';
 
   constructor(private http: HttpClient) {}
 

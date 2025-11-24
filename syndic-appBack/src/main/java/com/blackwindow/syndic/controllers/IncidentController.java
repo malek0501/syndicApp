@@ -1,13 +1,9 @@
 package com.blackwindow.syndic.controllers;
 
-import com.blackwindow.syndic.dto.IncidentRequestDTO;
-import com.blackwindow.syndic.dto.IncidentResponseDTO;
-import com.blackwindow.syndic.dto.IncidentStatusUpdateDTO;
-import com.blackwindow.syndic.entities.EtatIncident;
-import com.blackwindow.syndic.repositories.ResidentRepository;
-import com.blackwindow.syndic.repositories.SyndicRepository;
-import com.blackwindow.syndic.services.IncidentService;
-import jakarta.validation.Valid;
+import java.security.Principal;
+import java.util.List;
+import java.util.Map;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,11 +11,25 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.security.Principal;
-import java.util.List;
-import java.util.Map;
+import com.blackwindow.syndic.dto.IncidentRequestDTO;
+import com.blackwindow.syndic.dto.IncidentResponseDTO;
+import com.blackwindow.syndic.dto.IncidentStatusUpdateDTO;
+import com.blackwindow.syndic.entities.EtatIncident;
+import com.blackwindow.syndic.repositories.ResidentRepository;
+import com.blackwindow.syndic.repositories.SyndicRepository;
+import com.blackwindow.syndic.services.IncidentService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/incidents")
@@ -173,9 +183,8 @@ public class IncidentController {
 
             IncidentResponseDTO updatedIncident = incidentService.updateIncidentStatus(incidentId, statusDTO, syndic.getId());
             return ResponseEntity.ok(updatedIncident);
-
-        } catch (RuntimeException e) {
-            logger.error("❌ Error updating incident status: {}", e.getMessage());
+        } catch (Exception e) {
+            logger.error("❌ Error updating incident status: ", e);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", e.getMessage()));
         }

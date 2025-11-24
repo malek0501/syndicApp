@@ -16,7 +16,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,11 +28,12 @@ import com.blackwindow.syndic.repositories.ResidentRepository;
 
 @RestController
 @RequestMapping("/api/incidents")
-@CrossOrigin(origins = "http://localhost:4200")
 public class IncidentImageController {
 
     private static final Logger logger = LoggerFactory.getLogger(IncidentImageController.class);
-    private static final String UPLOAD_DIR = "/home/malek/uploads/incidents/";
+    
+    @org.springframework.beans.factory.annotation.Value("${upload.dir}")
+    private String uploadDir;
 
     @Autowired
     private ResidentRepository residentRepository;
@@ -63,7 +63,7 @@ public class IncidentImageController {
             }
 
             // Create upload directory if it doesn't exist
-            Path uploadPath = Paths.get(UPLOAD_DIR);
+            Path uploadPath = Paths.get(uploadDir, "incidents");
             if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);
             }
@@ -103,15 +103,25 @@ public class IncidentImageController {
     @GetMapping("/images/{filename:.+}")
     public ResponseEntity<byte[]> getIncidentImage(@PathVariable String filename) {
         try {
-            Path imagePath = Paths.get(UPLOAD_DIR + filename);
+            Path imagePath = Paths.get(uploadDir, "incidents", filename);
             if (!Files.exists(imagePath)) {
+                logger.warn("Image not found: {}", imagePath);
                 return ResponseEntity.notFound().build();
             }
 
             byte[] imageBytes = Files.readAllBytes(imagePath);
             String contentType = Files.probeContentType(imagePath);
+            
             if (contentType == null) {
-                contentType = "image/jpeg";
+                // Fallback based on extension
+                String lowerFilename = filename.toLowerCase();
+                if (lowerFilename.endsWith(".png")) {
+                    contentType = "image/png";
+                } else if (lowerFilename.endsWith(".gif")) {
+                    contentType = "image/gif";
+                } else {
+                    contentType = "image/jpeg";
+                }
             }
 
             return ResponseEntity.ok()

@@ -254,7 +254,11 @@ export class ResidentIncidentsComponent implements OnInit {
     if (photoUrl.startsWith('http://') || photoUrl.startsWith('https://')) {
       return photoUrl;
     }
-    // Otherwise, construct the URL using the backend base URL
-    return `http://localhost:8080/api/incidents/images/${photoUrl}`;
+    // If it starts with /api, return as is (relative URL)
+    if (photoUrl.startsWith('/api')) {
+      return photoUrl;
+    }
+    // Otherwise, construct the relative URL
+    return `/api/incidents/images/${photoUrl}`;
   }
 }
