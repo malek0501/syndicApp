@@ -12,5 +12,5 @@ FROM nginx:alpine
 # Copy the build output to Nginx html directory
 # Note: The path 'browser' is specific to Angular 17+ application builder
 COPY --from=build /app/dist/coreui-free-angular-admin-template/browser /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 EXPOSE 80

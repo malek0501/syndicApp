@@ -18,6 +18,8 @@ A full-stack web application for managing condominium syndicates, residents, mee
 
 ### Infrastructure & DevOps
 *   **Containerization**: Docker & Docker Compose
+*   **Cloud Provider**: Microsoft Azure
+*   **IaC**: Terraform
 *   **Web Server**: Nginx (Reverse Proxy)
 *   **CI/CD**: GitHub Actions
 
@@ -27,6 +29,8 @@ A full-stack web application for managing condominium syndicates, residents, mee
 
 ### Prerequisites
 *   **Docker** & **Docker Compose** (Recommended)
+*   **Terraform** (For Cloud Deployment)
+*   **Azure CLI** (For Cloud Deployment)
 *   *Or for local dev*: Java 21 JDK, Node.js 22, MariaDB Server
 
 ### 🔐 Configuration (Important)
@@ -48,8 +52,13 @@ This project uses environment variables for security.
     MAIL_PASSWORD=your_app_password
     ```
 
-### 🐳 Running with Docker (Recommended)
-The easiest way to run the full stack (Frontend + Backend + Database):
+### ☁️ Cloud Deployment (Azure & Terraform)
+This project includes a complete Terraform configuration to deploy the stack to Azure (Container Apps + Managed MySQL).
+
+👉 **[See the detailed Deployment Guide](terraform/README.md)** for step-by-step instructions.
+
+### 🐳 Running with Docker (Local)
+The easiest way to run the full stack locally (Frontend + Backend + Database):
 
 ```bash
 # Build and start all services

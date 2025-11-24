@@ -48,7 +48,8 @@ public class SecurityConfig {
                         "http://localhost:4200", 
                         "http://127.0.0.1:4200",
                         "http://localhost:35545",
-                        "http://127.0.0.1:35545"
+                        "http://127.0.0.1:35545",
+                        "https://syndic-front.victorioussea-42a38669.swedencentral.azurecontainerapps.io"
                     ));
                     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     config.setAllowedHeaders(List.of("*"));
